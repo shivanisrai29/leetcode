@@ -1,0 +1,14 @@
+#include <stdbool.h>
+
+bool isMirror(struct TreeNode* a, struct TreeNode* b) {
+    if (a == NULL && b == NULL) return true;  
+    if (a == NULL || b == NULL) return false;  
+    if (a->val != b->val) return false;        
+
+    return isMirror(a->left, b->right) &&     
+           isMirror(a->right, b->left);    
+}
+
+bool isSymmetric(struct TreeNode* root) {
+    return root == NULL || isMirror(root->left, root->right);
+}
